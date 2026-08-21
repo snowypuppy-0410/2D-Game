@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 《烬夜之刃》design.md §5.1 色彩系统 */
+    --night-950: #0B0714;
+    --night-900: #141024;
+    --night-700: #1E1638;
+    --night-500: #2B1F3D;
+    --ember-500: #FF7A2F;
+    --ember-300: #FFB84D;
+    --ember-700: #E8462B;
+    --bone-100: #EDE6D6;
+    --ash-400: #8B8598;
+    --teal-400: #2EC4B6;
+    --rust-500: #C65B21;
+    --void-500: #7C4DFF;
+    --stamina: #A8C256;
+    --ghost-bar: rgba(245, 242, 234, 0.6);
+
+    /* shadcn 主题变量(映射到永夜色系) */
+    --background: 258 38% 7%;
+    --foreground: 42 33% 88%;
+    --card: 253 35% 10%;
+    --card-foreground: 42 33% 88%;
+    --popover: 256 45% 6%;
+    --popover-foreground: 42 33% 88%;
+    --primary: 22 100% 59%;
+    --primary-foreground: 258 38% 7%;
+    --secondary: 252 42% 15%;
+    --secondary-foreground: 42 33% 88%;
+    --muted: 252 30% 18%;
+    --muted-foreground: 262 9% 59%;
+    --accent: 252 42% 15%;
+    --accent-foreground: 38 100% 65%;
+    --destructive: 9 80% 54%;
+    --destructive-foreground: 42 33% 88%;
+    --border: 260 25% 22%;
+    --input: 260 25% 22%;
+    --ring: 22 100% 59%;
+    --radius: 0.5rem;
+    --sidebar-background: 256 45% 6%;
+    --sidebar-foreground: 42 33% 88%;
+    --sidebar-primary: 22 100% 59%;
+    --sidebar-primary-foreground: 258 38% 7%;
+    --sidebar-accent: 252 42% 15%;
+    --sidebar-accent-foreground: 38 100% 65%;
+    --sidebar-border: 260 25% 22%;
+    --sidebar-ring: 22 100% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-night-900 text-bone-100 font-serif;
+    overflow: hidden;
+    /* 自定义光标:16×16 剑尖形 SVG(烬橙描边),见 design.md §5.3 */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 L10 6 L13 3 L12 8 L8 12 Z' fill='none' stroke='%23FF7A2F' stroke-width='1.4'/%3E%3Ccircle cx='3' cy='13' r='1.4' fill='%23FFB84D'/%3E%3C/svg%3E") 2 14, auto;
+  }
+  button, a, [role='button'], input, label, select {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21 L15 9 L19 5 L18 12 L12 18 Z' fill='rgba(255,122,47,.18)' stroke='%23FF7A2F' stroke-width='1.6'/%3E%3Ccircle cx='4' cy='20' r='2' fill='%23FFB84D'/%3E%3C/svg%3E") 3 21, pointer;
+  }
+  /* 游戏进行中 Canvas 内隐藏光标 */
+  canvas.game-canvas {
+    cursor: none;
+  }
+  /* 标题字双层辉光(design.md §5.2) */
+  .title-glow {
+    text-shadow:
+      0 0 24px rgba(255, 122, 47, 0.45),
+      0 2px 0 rgba(0, 0, 0, 0.6);
+  }
+  /* 键帽样式(home.md §3.3) */
+  kbd {
+    @apply inline-flex items-center justify-center rounded border border-bone-100/40 bg-night-950/80 px-1.5 py-0.5 font-cinzel text-xs text-bone-100;
+    min-width: 1.6rem;
+  }
+}
