@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "复兴大学剑法学院",
+  "short_name": "复兴大学剑法学院",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#08131b",
+  "background_color": "#08131b",
+  "icons": [
+    {"src":"./icon-192.png", "type":"image/png", "sizes":"192x192"},
+    {"src":"./icon-512.png", "type":"image/png", "sizes":"512x512"}
+  ]
+}
