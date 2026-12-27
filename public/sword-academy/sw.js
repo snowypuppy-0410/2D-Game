@@ -1,5 +1,5 @@
 // Confined to this game's own entry point and 3 metadata files.
-const base=new URL('./',self.location.href),prefix='yanshan-moon:'+base.pathname+':',active=prefix+'bebc1b6ab2d9';
+const base=new URL('./',self.location.href),prefix='yanshan-moon:'+base.pathname+':',active=prefix+'ca6531dbfbc8';
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(f=>new URL(f,base).href);
 self.addEventListener('install',ev=>ev.waitUntil((async()=>{
  const cache=await caches.open(active);
